@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://c64jy0ir122bd"]
+
+[ext_resource type="Script" uid="uid://dhn1h4ogiow7e" path="res://script/power up scripts/ally_ship_powerup.gd" id="1_jdnck"]
+[ext_resource type="Texture2D" uid="uid://dqtvetjfbjtku" path="res://icon.svg" id="2_4pi3y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_touj0"]
+radius = 24.0
+
+[node name="AllyShipPowerup" type="Area2D"]
+collision_layer = 16
+script = ExtResource("1_jdnck")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_4pi3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_touj0")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(4.76837e-07, -0.499999)
+scale = Vector2(1.9, 1.85)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

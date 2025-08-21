@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgk3lm82teps0"]
+
+[ext_resource type="Script" uid="uid://blgy46nhje2tb" path="res://script/player scripts/ally_ship.gd" id="1_3lllh"]
+[ext_resource type="Texture2D" uid="uid://dqtvetjfbjtku" path="res://icon.svg" id="1_84iyj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84iyj"]
+size = Vector2(44, 44)
+
+[node name="AllyShip" type="CharacterBody2D"]
+collision_layer = 0
+script = ExtResource("1_3lllh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_84iyj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_84iyj")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(0, -29)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

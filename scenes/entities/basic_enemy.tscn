@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpd4uemhtcggm"]
+
+[ext_resource type="Texture2D" uid="uid://dqtvetjfbjtku" path="res://icon.svg" id="1_8rc58"]
+[ext_resource type="Script" uid="uid://6xlw1i7y76mu" path="res://script/enemies scripts/basic_enemy.gd" id="1_fgyre"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fgyre"]
+size = Vector2(64, 64)
+
+[node name="BasicEnemy" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_fgyre")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8rc58")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fgyre")

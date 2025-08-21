@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://c6xwu55yhg7x"]
+
+[ext_resource type="Texture2D" uid="uid://dqtvetjfbjtku" path="res://icon.svg" id="1_igi5y"]
+[ext_resource type="Script" uid="uid://duw3hm0cngi2u" path="res://script/enemies scripts/follow_enemy.gd" id="1_n1gx8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igi5y"]
+size = Vector2(96, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1gx8"]
+size = Vector2(102, 101)
+
+[node name="FollowEnemy" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_n1gx8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_igi5y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_igi5y")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_n1gx8")
+debug_color = Color(0.935099, 0.236754, 0.249821, 0.42)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
